@@ -1,10 +1,16 @@
 import React from 'react'
 //this should be the page with the sidebar...?
 type Props = React.PropsWithChildren<{}>
+import '../../globals.css';
+import ConversationFallback from '@/app/Components/conversation/conversationFallback';
 
 const ConversationsLayout = ({children}: Props) => {
   return (
-    <div>{children}</div>
+    <div className="h-full w-full p-2">
+        {/* <p>conversations</p> */}
+        {children}
+    </div>
+    
   )
 }
 

@@ -1,10 +1,11 @@
+import ConversationContainer from '@/app/Components/conversation/conversationContainer';
 import React from 'react'
 
 type Props = {}
 
 const ConversationPage = (props: Props) => {
   return (
-    <div>ConversationPage</div>
+    <ConversationContainer>ConversationPage</ConversationContainer>
   )
 }
 

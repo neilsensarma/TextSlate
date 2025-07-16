@@ -1,11 +1,17 @@
 import ConversationContainer from '@/app/Components/conversation/conversationContainer';
 import React from 'react'
 
-type Props = {}
+type Props = {
+  params: {
+    conversationId: string;
+  }
+}
 
-const ConversationPage = (props: Props) => {
+const ConversationPage = ({params: {conversationId}}: Props) => {
   return (
-    <ConversationContainer>ConversationPage</ConversationContainer>
+    <ConversationContainer conversationId={conversationId}>
+      <p>showing: {conversationId}</p>
+    </ConversationContainer>
   )
 }
 

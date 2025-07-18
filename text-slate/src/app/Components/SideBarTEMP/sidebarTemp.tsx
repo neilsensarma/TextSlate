@@ -20,6 +20,7 @@ const sidebarTemp = ({ children }: Props) => {
             <a href={path.href}>
               <PersonCard />
             </a>
+
           </li>;
           })
         }

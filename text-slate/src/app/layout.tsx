@@ -1,5 +1,6 @@
+import { ClerkProvider,SignedIn } from '@clerk/nextjs'
+import ConvexClientProvider from '../../providers/ConvexClientProvider'
 import './index.css'
-
 export default function RootLayout({
   children,
 }:{
@@ -8,7 +9,13 @@ export default function RootLayout({
 {
   return (
     <html lang = "en">
-      <body>{children}</body>
+      <body>
+        <ClerkProvider>
+          <ConvexClientProvider>
+            {children}
+            </ConvexClientProvider>
+        </ClerkProvider>
+        </body>
     </html>
   )
 }

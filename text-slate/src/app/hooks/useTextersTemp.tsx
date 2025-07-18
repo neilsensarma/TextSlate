@@ -23,6 +23,12 @@ export const useTextersTemp = () => {
             href: "/conversations/user3",
             active: pathname.startsWith("/conversations/user3"),
             //icon: <messageSquare />
+        },
+        {
+            name: "User4",
+            href: "/conversations/user4",
+            active: pathname.startsWith("/conversations/user4"),
+            //icon: <messageSquare />
         }
     ], [pathname]);
 

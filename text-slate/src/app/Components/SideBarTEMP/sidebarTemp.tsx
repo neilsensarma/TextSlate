@@ -3,6 +3,7 @@
 import React from 'react'
 import PersonCard from '../personCard/PersonCard';
 import { useTextersTemp } from '@/app/hooks/useTextersTemp';
+import { SignOutButton } from '@clerk/nextjs';
 
 type Props = React.PropsWithChildren<{
     // title: string;
@@ -25,8 +26,9 @@ const sidebarTemp = ({ children }: Props) => {
           })
         }
       </ul>
-      
-        <main className = "h-[calc(100%-80px)"> {children}</main>
+      <div className="temporary Sign Out button">
+        <SignOutButton />  
+      </div>
     </div>
   )
 }

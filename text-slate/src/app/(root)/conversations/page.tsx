@@ -1,6 +1,10 @@
 import React from 'react'
 import ConversationFallback from '@/app/Components/conversation/conversationFallback'
-type Props = {}
+type Props = {
+  // params: {
+  //   conversationId: Id<"conversations">
+  // }
+}
 
 const ConversationsPage = (props: Props) => {
   return <ConversationFallback />;

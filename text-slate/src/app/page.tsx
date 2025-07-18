@@ -5,8 +5,7 @@ export default function Page()
 {
   return (
   <div className="container">
-    <Users></Users>
-    <ChatBox></ChatBox>
+    <p>this is the root page?</p>
   </div>
   )
 }

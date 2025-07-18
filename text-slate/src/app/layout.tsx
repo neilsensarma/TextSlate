@@ -1,3 +1,4 @@
+import ConvexClientProvider from '../../providers/ConvexClientProvider'
 import './index.css'
 
 export default function RootLayout({
@@ -8,7 +9,11 @@ export default function RootLayout({
 {
   return (
     <html lang = "en">
-      <body>{children}</body>
+      <body>
+        <ConvexClientProvider>
+          {children}
+        </ConvexClientProvider>
+      </body>
     </html>
   )
 }

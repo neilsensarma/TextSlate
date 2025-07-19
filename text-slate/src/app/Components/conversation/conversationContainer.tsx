@@ -5,6 +5,10 @@ import ChatInputBar from '../ChatInputBar/ChatInputBar'
 import ChatBox from '../ChatBox/ChatBox'
 import Message from '../message'
 import userData from "../../(root)/_testBackend/test.json";
+import TestMessageButton from '../testMessageButton'
+import { Id } from '../../../../convex/_generated/dataModel'
+import { useQuery } from "convex/react";
+import { api } from '../../../../convex/_generated/api';
 
 type Props = React.PropsWithChildren<{
     conversationId: string;
@@ -13,6 +17,14 @@ type Props = React.PropsWithChildren<{
 const ConversationContainer = ({children, conversationId}: Props) => {
   //need to add correct data here but it's fine for now
     const [messages, setMessages] = useState(userData[0].messageHistory);
+    const id: Id<"people"> = conversationId as Id<"people">;
+    const person = useQuery(api.people.getUserById, {id: id});
+    const personId = person?._id as Id<"people">;
+
+    console.log(person);
+    const conversation = useQuery(api.messages.getMessagesById, personId ? { user: personId } : "skip");
+    console.log(conversation);
+    //const convexUsers = useQuery(api.messages.getMessagesById, );
 
   return (
     //this is the container for the conversation
@@ -21,10 +33,10 @@ const ConversationContainer = ({children, conversationId}: Props) => {
         <div className="conversationContent grow px-[24px] bg-white w-full flex flex-col gap-[16px] justify-end">
             {/* <p>test text</p> */}
             {children}
-            {messages.map((message) => {
+            {conversation?.map((message) => {
               return (
-              <div key={message.id}>
-                <Message fromCurrentUser={message.fromCurrentUser} senderName={userData[0].name} lastByUser={message.lastMessage} content={{original: message.content, translation: message.translation}} createdAt={message.createdAt} tone="happy" />
+              <div key={message._id}>
+                <Message fromCurrentUser={message.sentByCurrentUser} senderName={person?.name as string} lastByUser= {true} content={{original: message.content, translation: message.translation}} createdAt={message.createdAt} tone="happy" />
             
               </div>)})}
         {/* <Message fromCurrentUser={true} senderImage="" senderName={conversationId} lastByUser={false} content={{original: "sample message!", translation: "translation"}} createdAt={100} type="" tone="happy" />
@@ -35,6 +47,7 @@ const ConversationContainer = ({children, conversationId}: Props) => {
         </div>
         {/* <ChatBox /> */}
         <ChatInputBar />
+        {/* <TestMessageButton conversationId={conversationId}/> */}
     </div>
   )
 }

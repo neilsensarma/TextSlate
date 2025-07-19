@@ -1,18 +1,15 @@
-import React from 'react'
+import React, { useActionState } from 'react'
 import Form from 'next/form';
 import { v4 as uuidv4 } from 'uuid';
 import { useFormState, useFormStatus } from 'react-dom';
+import { createMessage } from '@/app/serverActions/ServerActions';
 
     // function generateUniqueId() {
     //   return uuidv4(); // Generates a unique string
     // }
 
 type Props = {}
-export async function createMessage(formData: FormData) {
-  //'use server'
-  const content = formData.get('message');
-  return content;
-}
+
 const ChatInputBar = (props: Props) => {
   function onSubmit() {
     console.log("we put something in! Let's send it to the AI");
@@ -33,9 +30,6 @@ const ChatInputBar = (props: Props) => {
 
   }
 
-  const initialState = {
-    message: null,
-  }
 
   function SubmitButton() {
     const { pending } = useFormStatus();
@@ -51,11 +45,11 @@ const ChatInputBar = (props: Props) => {
   return (  
     <div className="p-[24px] w-full flex flex-row gap-2">
         <div className="grow outline-1 outline-gray-300 rounded-sm flex items-center p-2">
-          <Form action="/test" className="w-full">
+          <Form action={createMessage} className="w-full">
             <input type="text" name="message" id="chatInput" className="w-full outline-none"></input>
           </Form>
         </div>
-        <SubmitButton />
+        {/* <SubmitButton /> */}
     </div>
   )
 }

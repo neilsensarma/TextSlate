@@ -7,7 +7,7 @@ type Props = {
     //this is letting us know if it's a user or not
     fromCurrentUser: boolean;
     //this is the image of the sender
-    senderImage: string;
+    //senderImage: string;
     //this is the name of the sender
     senderName: string;
     //if it's the last message, it'll be styled differently
@@ -17,12 +17,12 @@ type Props = {
     //date??
     createdAt: number;
     //not entirely sure what this one will be...
-    type: string;
+    //type: string;
     //this is the tone...
     tone: string;
 }
 
-const Message = ({fromCurrentUser, senderImage, senderName, lastByUser, content, createdAt, type, tone}: Props) => {
+const Message = ({fromCurrentUser, senderName, lastByUser, content, createdAt, tone}: Props) => {
     const formatTime = (timestamp: number) => {return format(timestamp, "HH:mm");}
     const [test, modifyTest] = React.useState("see original");
     

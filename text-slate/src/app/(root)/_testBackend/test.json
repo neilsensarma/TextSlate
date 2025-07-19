@@ -1,0 +1,48 @@
+[
+    {
+        "name": "John Smith",
+        "id": "User1",
+        "language": "English",
+        "messageHistory": [
+            {
+                "id": "1",
+                "createdAt": 1000,
+                "fromCurrentUser": false,
+                "content": "this is the message content",
+                "translation": "this is the message translation",
+                "lastMessage": true
+            },
+            {
+                "id": "2",
+                "createdAt": 1001,
+                "fromCurrentUser": true,
+                "content": "this is the second message content",
+                "translation": "this is the second message translation",
+                "lastMessage": true
+            }
+        ]
+    },
+    {
+        "name": "Alexandr Shor",
+        "id": "User2",
+        "language": "Spanish",
+        "messageHistory": [
+            {
+                "id": "3",
+                "createdAt": 1000,
+                "fromCurrentUser": false,
+                "content": "this is the another message content",
+                "translation": "this is the another message translation",
+                "lastMessage": true
+            },
+            {
+                "id": "4",
+                "createdAt": 1001,
+                "fromCurrentUser": true,
+                "content": "this is the another second message content",
+                "translation": "this is the another second message translation",
+                "lastMessage": true
+            }
+        ]
+    }
+]

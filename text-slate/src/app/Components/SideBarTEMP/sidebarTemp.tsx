@@ -4,6 +4,8 @@ import React, {useState} from 'react'
 import PersonCard from '../personCard/PersonCard';
 import { useTextersTemp } from '@/app/hooks/useTextersTemp';
 import { SignOutButton } from '@clerk/nextjs';
+import { useQuery } from "convex/react";
+import { api } from '../../../../convex/_generated/api';
 
 //trying to use data
 import userData from "../../(root)/_testBackend/test.json";
@@ -15,25 +17,35 @@ type Props = React.PropsWithChildren<{
 
 const sidebarTemp = ({ children }: Props) => {
 
-  const paths = useTextersTemp();
-  const [users, setUser] = useState(userData);
-  console.log(users);
+  const convexUsers = useQuery(api.people.getPeople);
+  if (convexUsers === undefined) {
+    return (
+      <div className="flex flex-col items-center gap-6 p-7 bg-[#C8B8D9]/40 rounded-s-lg text-black">
+        <p>Loading...</p>
+      </div>
+    );
+  }
+
+  if (convexUsers.length === 0) {
+    return (
+      <div className="flex flex-col items-center gap-6 p-7 bg-[#C8B8D9]/40 rounded-s-lg text-black">
+        <p>No users found.</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex flex-col items-center gap-6 p-7 bg-[#C8B8D9]/40 rounded-s-lg text-black">
+    <div className="flex flex-col items-center gap-6 p-7 w-[320px] bg-[#C8B8D9]/40 rounded-s-lg grow">
       <div>Searching Section will be here</div>
-      {/* <ul className="listOfUsers flex flex-col itesm-center gap-2">
-        {paths.map((path, id) => {
-          return <li key={id} className="relative">
-            <a href={path.href}>
-              <PersonCard />
-            </a>
 
-          </li>;
-          })
-        }
-      </ul> */}
+      <div className="grow">
+        {convexUsers?.map((user) => 
+        <a key = {user._id} href={`/conversations/${user._id}`}>
+          <PersonCard name={user.name} id={user._id} date={10000} />
+        </a>)}
+      </div>
 
-      <ul className="listOfUsers flex flex-col items-center gap-2">
+      {/* <ul className="listOfUsers flex flex-col items-center gap-2">
         {users.map((user) => {
           return <li key={user.id} className="relative">
             <a href={`/conversations/${user.id}`}>
@@ -43,7 +55,7 @@ const sidebarTemp = ({ children }: Props) => {
           </li>;
           })
         }
-      </ul>
+      </ul> */}
       <div className="temporary Sign Out button">
         <SignOutButton />  
       </div>

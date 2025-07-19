@@ -8,7 +8,7 @@ const layout = ({children}: Props) => {
         //the main container will have some kind of image
         <div className="bg-gray-100 h-screen w-screen flex flex-col items-center justify-center">
             {/* this is the box for everything */}
-            <div className="container bg-clip-content">
+            <div className="container">
                 {/* this will be the sidebar */}
                 <SidebarTemp></SidebarTemp>
 

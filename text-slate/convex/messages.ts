@@ -40,7 +40,7 @@ export const getLastMessageById = query({
     },
 });
 
-export const createMessage = mutation({
+export const sendMessage = mutation({
     args: {
         user: v.id("people"),
         content: v.string(),
@@ -59,4 +59,3 @@ export const createMessage = mutation({
         });
     }
 })
-

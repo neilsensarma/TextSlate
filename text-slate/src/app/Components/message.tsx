@@ -24,17 +24,16 @@ type Props = {
 
 const Message = ({fromCurrentUser, senderName, lastByUser, content, createdAt, tone}: Props) => {
     const formatTime = (timestamp: number) => {return format(timestamp, "HH:mm");}
-    const [test, modifyTest] = React.useState("see original");
     
-    const [state, modifyState] = useState({action: "see original", translationShown: false});
+    const [state, modifyState] = useState({action: fromCurrentUser ?  "see translation" : "see original", translationShown: false});
 
     function handleClick() {
         console.log(state.action);
         if (state.translationShown) {
-            modifyState({action: "see original", translationShown: false});
+            modifyState({action: fromCurrentUser ? "see translation" : "see original", translationShown: false});
             console.log("clicked when translation is shown");
         } else {
-            modifyState({action: "hide original", translationShown: true});
+            modifyState({action: fromCurrentUser ? "hide translation" : "hide original", translationShown: true});
             console.log("clicked when translation is not shown!");
         }
     }
@@ -60,21 +59,24 @@ const Message = ({fromCurrentUser, senderName, lastByUser, content, createdAt, t
     //     </div>
     // </div>
 
-    <div className={cn("flex-items-end", {
-        "justify-end": fromCurrentUser,
+    <div className={cn("flex flex-row flex-items-end gap-[12px]", {
+        "justify-end flex-row-reverse": fromCurrentUser,
     })}>
-        <div className={cn("flex flex-col grow gap-4", {"order-1 items-end": fromCurrentUser, "order-2 items-start": !fromCurrentUser})}>
+        <div className="avatarWrapper bg-blue-500 h-[32px] w-[32px] rounded-[32px]">
+            {/* I want to actually put it in here so that it will align properly but that can come later... */}
+        </div>
+        <div className={cn("rowForEverything flex flex-col w-full gap-4", {"order-1 items-end": fromCurrentUser, "order-2 items-start": !fromCurrentUser})}>
             <div className={cn("relative textBubble px-[12px] py-[6px] rounded-sm max-w-[70%]",{
                 "bg-primary text-primary-foreground": fromCurrentUser,
                 "bg-secondary text-secondary-foreground": !fromCurrentUser,
                 "rounded-br-none":lastByUser && fromCurrentUser,
                 "rounded-bl-none":lastByUser && !fromCurrentUser,
             })}> 
-                <p className="text-wrap break-words whitespace-pre-wrap">
+                <p className="body14 text-wrap break-words whitespace-pre-wrap">
                     {content.original}
                 </p>
                 <div className = {state.translationShown ? "visible border-t-1 border-black/10 flex p-1" : "hidden "}>
-                    <p className="text-wrap break-words whitespace-pre-wrap">
+                    <p className="body14 text-wrap break-words whitespace-pre-wrap">
                         {content.translation}
                     </p>
                 </div>
@@ -85,7 +87,7 @@ const Message = ({fromCurrentUser, senderName, lastByUser, content, createdAt, t
                     <div className="emote rounded-lg h-[12px] w-[12px] bg-gray-400"></div>
                 </div>
             </div>
-            <button onClick={handleClick} className = {lastByUser ? "visible" : "hidden"}>{state.action}</button>
+            <button onClick={handleClick} className = {cn("body12 underline", {"visible" : lastByUser, "hidden": ! lastByUser})}>{state.action}</button>
         </div>
     </div>
   )

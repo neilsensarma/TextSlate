@@ -9,10 +9,10 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { createMessageSchema } from '@/lib/zod';
-import { createMessage } from '../../../convex/messages';
+import { useState } from 'react';
 
 type Props = {
-    conversationId: string;
+    conversationId: Id<"people">;
 }
 type MessageFormData = {
     content: string,
@@ -22,9 +22,41 @@ type MessageFormData = {
 };
 
 const TestMessageButton = ({conversationId}: Props) => {
+    const sendMessage = useMutation(api.messages.sendMessage);
+    
+      const [messageText, setMessageText] = useState("");
+    
+      const handleSend = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!messageText.trim()) return;
+    
+        // const userId = conversationId;
+        await sendMessage({
+          user: conversationId,
+          content: messageText,
+          sentByCurrentUser: false,
+          translation: "",
+          createdAt: 100,
+        });
+    
+        setMessageText("");
+      }
 
   return (
-    <button onClick={() => console.log("TestMessageButton clicked! " + conversationId)}>Generate A text from XYZ</button>
+
+    <form onSubmit={handleSend} className="p-[24px] w-full flex flex-row gap-2">
+      <input 
+        type="text" 
+        value={messageText}  
+        onChange={(e) => setMessageText(e.target.value)}
+        placeholder="Type a message"
+        className="border rounded px-3 py-2 w-full"
+      >
+      </input>
+      <button onClick={() => console.log("TestMessageButton clicked! " + conversationId)}>Generate A text from XYZ</button>
+    </form>
+
+    
   )
 }
 

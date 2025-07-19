@@ -44,7 +44,7 @@ const ConversationContainer = ({children, conversationId}: Props) => {
         </div>
         
         <ChatInputBar conversationId={id}/>
-        <TestMessageButton conversationId={conversationId}/>
+        <TestMessageButton conversationId={id}/>
     </div>
   )
 }

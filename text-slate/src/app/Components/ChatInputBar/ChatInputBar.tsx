@@ -4,7 +4,7 @@ type Props = {}
 
 const ChatInputBar = (props: Props) => {
   return (
-    <div className="p-2 w-full flex flex-row gap-2">
+    <div className="p-[24px] w-full flex flex-row gap-2">
         <div className="grow outline-1 outline-gray-300 rounded-sm flex items-center p-2">
             text
         </div>

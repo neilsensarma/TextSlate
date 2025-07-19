@@ -10,7 +10,7 @@ type Props = {
 const ConversationPage = ({params: {conversationId}}: Props) => {
   return (
     <ConversationContainer conversationId={conversationId}>
-      <p>showing: {conversationId}</p>
+      {/* <p>showing: {conversationId}</p> */}
     </ConversationContainer>
   )
 }

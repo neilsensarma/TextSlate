@@ -5,6 +5,9 @@ import { usePathname } from 'next/navigation';
 import { api } from '../../../../convex/_generated/api';
 import { useQuery } from 'convex/react';
 import { Id } from '../../../../convex/_generated/dataModel';
+import { format } from 'date-fns';
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+
 //used for showing each of our conversation, will reroute us to the conversation of choice
 type Props = {
   name?: string;
@@ -22,21 +25,25 @@ const PersonCard = ({name, date, id}: Props) => {
       setActivity(true)
     }
   })
+  const person = useQuery(api.people.getUserById, {id: id as Id<"people">}); 
   const lastMessage =  useQuery(api.messages.getLastMessageById, id ? { user: id as Id<"people"> } : "skip");
-  console.log(lastMessage);
   return (
-    <div className={cn("flex flex-row gap-2 rounded-sm p-2", {"bg-white": activity})}>
-        {/* temporary image holder */}
-        <div className="h-[28px] w-[28px] bg-gray-200 rounded-full shrink-0 "></div>
-        
+    <div className={cn("flex flex-row gap-2 rounded-sm p-[12px] w-[239px]", {"bg-white": activity})}>
+        <Avatar className="h-[28px] w-[28px]">
+            <AvatarImage src={person?.imageUrl} alt={name} />
+            <AvatarFallback className="text-xs font-medium bg-[#6F4FBD] text-white">
+                {name?.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}
+            </AvatarFallback>
+        </Avatar>
         {/* this is the text container */}
-        <div className="flex inline">
+        <div className="flex flex-col gap-[4px]">
             <div className = "TextContainer flex justify-between grow">
-                <h4>{name}</h4>
-                <p>{date}</p>
+                <h4 className="label12">{name}</h4>
+                {lastMessage && <p className="body12">{format(lastMessage._creationTime, 'eeee')}</p>}
             </div>
-            <div className="conversationText">
-                <p className="body12">{lastMessage}</p>
+            <div className="conversationText line-clamp-2">
+                {lastMessage && <p className="body12">{lastMessage.content}</p>}
+                {!lastMessage && <p className="body12">start a conversation!</p>}
             </div>
         </div>
     </div>

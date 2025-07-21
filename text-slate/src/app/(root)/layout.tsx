@@ -6,7 +6,7 @@ type Props = React.PropsWithChildren<{}>;
 const layout = ({children}: Props) => {
     return (
         //the main container will have some kind of image
-        <div className="bg-gray-100 h-screen w-screen flex flex-col items-center justify-center">
+        <div className="h-screen w-screen flex flex-col items-center justify-center" content="/Users/saburashka/Documents/GitHub/TextSlate/text-slate/public/395970.jpg">
             {/* this is the box for everything */}
             <div className="container">
                 {/* this will be the sidebar */}

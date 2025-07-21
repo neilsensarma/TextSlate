@@ -34,6 +34,7 @@ const ChatInputBar = ({ conversationId }: Props) => {
       sentByCurrentUser: true,
       translation: "",
       createdAt: 100,
+      tone: "happy"
     });
 
     setMessageText("");

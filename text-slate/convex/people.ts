@@ -33,6 +33,7 @@ export const createPeople = mutation({
             completed: args.completed,
             language: args.language,
             tokenIdentifier: args.tokenIdentifier,
+            bio: "A random person in the city who likes flowers and is curious to learn more about the user"
         })
     }
 })

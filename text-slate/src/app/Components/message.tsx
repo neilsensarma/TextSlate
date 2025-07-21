@@ -2,6 +2,7 @@
 import React, { useState } from 'react'
 import {format} from "date-fns";
 import { cn } from '@/lib/utils';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 type Props = {
     //this is letting us know if it's a user or not
@@ -20,10 +21,11 @@ type Props = {
     //type: string;
     //this is the tone...
     tone: string;
+    userImgUrl?: string;
 }
 
-const Message = ({fromCurrentUser, senderName, lastByUser, content, createdAt, tone}: Props) => {
-    const formatTime = (timestamp: number) => {return format(timestamp, "HH:mm");}
+const Message = ({fromCurrentUser, userImgUrl, senderName, lastByUser, content, createdAt, tone}: Props) => {
+    const formatTime = (timestamp: number) => {return format(timestamp, "HH:mm a");}
     
     const [state, modifyState] = useState({action: fromCurrentUser ?  "see translation" : "see original", translationShown: false});
 
@@ -38,6 +40,28 @@ const Message = ({fromCurrentUser, senderName, lastByUser, content, createdAt, t
         }
     }
 
+    function toneEmoji(tone: string) {
+        if (tone === "happy") {
+            return "☺️"
+        } else if (tone === "sad") {
+            return "😢"
+        } else if (tone === "funny") {
+            return ("😎")
+        } else if (tone === "enthusiastic") {
+            return "🤩"
+        } else if (tone === "angry") {
+            return "😡"
+        } else if (tone === "sympathetic") {
+            return "💕"
+        } else if (tone === "thinking") {
+            return "🤔"
+        } else {
+            return "😐"
+        }
+    }
+
+    //const messageEmoji = toneEmoji(tone);
+    //console.log(messageEmoji);
     // function handleClick() {
     //     modifyTest(prevTest => "clicked!");
     //     console.log("clicked!");
@@ -59,14 +83,37 @@ const Message = ({fromCurrentUser, senderName, lastByUser, content, createdAt, t
     //     </div>
     // </div>
 
-    <div className={cn("flex flex-row flex-items-end gap-[12px]", {
+    <div className={cn(" flex flex-row flex-1 gap-[12px] items-end", {
         "justify-end flex-row-reverse": fromCurrentUser,
     })}>
-        <div className="avatarWrapper bg-blue-500 h-[32px] w-[32px] rounded-[32px]">
-            {/* I want to actually put it in here so that it will align properly but that can come later... */}
+        {!fromCurrentUser && 
+        <div className="pb-[28px] flex h-full">
+            <Avatar className="h-[28px] w-[28px]">
+                <AvatarImage src={userImgUrl} alt={senderName} />
+                <AvatarFallback className="text-xs font-medium bg-[#6F4FBD] text-white">
+                    {senderName?.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}
+                </AvatarFallback>
+            </Avatar>
+        </div>}
+        
+
+        {fromCurrentUser && 
+        <div className="pb-[28px] flex h-full">
+            <Avatar className="h-[28px] w-[28px]">
+                <AvatarImage src={userImgUrl} alt={"User Name"} />
+                <AvatarFallback className="text-xs font-medium bg-[#4fb7bd] text-black">
+                    {"User Name".split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}
+                </AvatarFallback>
+            </Avatar>
         </div>
-        <div className={cn("rowForEverything flex flex-col w-full gap-4", {"order-1 items-end": fromCurrentUser, "order-2 items-start": !fromCurrentUser})}>
-            <div className={cn("relative textBubble px-[12px] py-[6px] rounded-sm max-w-[70%]",{
+        }
+        <div className={cn("rowForEverything flex flex-col flex-1 gap-[12px]", {"order-1 items-end": fromCurrentUser, "order-2 items-start": !fromCurrentUser})}>
+            <div className="flex flex-row gap-1">
+                <p className="label12 text-gray-600">{!fromCurrentUser? senderName : "User Name"}</p>
+                <p className="body12">{formatTime(createdAt)}</p>
+            </div>
+            
+            <div className={cn("relative textBubble px-[12px] py-[6px] gap-12 rounded-sm max-w-[70%]",{
                 "bg-primary text-primary-foreground": fromCurrentUser,
                 "bg-secondary text-secondary-foreground": !fromCurrentUser,
                 "rounded-br-none":lastByUser && fromCurrentUser,
@@ -75,8 +122,8 @@ const Message = ({fromCurrentUser, senderName, lastByUser, content, createdAt, t
                 <p className="body14 text-wrap break-words whitespace-pre-wrap">
                     {content.original}
                 </p>
-                <div className = {state.translationShown ? "visible border-t-1 border-black/10 flex p-1" : "hidden "}>
-                    <p className="body14 text-wrap break-words whitespace-pre-wrap">
+                <div className = {state.translationShown ? "visible border-t-1 border-black/10 flex pt-[4px]" : "hidden "}>
+                    <p className="body14 text-wrap break-words whitespace-pre-wrap text-gray-500">
                         {content.translation}
                     </p>
                 </div>
@@ -84,7 +131,11 @@ const Message = ({fromCurrentUser, senderName, lastByUser, content, createdAt, t
                     "bg-primary -right-[10px]": fromCurrentUser,
                     "bg-secondary -left-[10px]": !fromCurrentUser,
                 })}>
-                    <div className="emote rounded-lg h-[12px] w-[12px] bg-gray-400"></div>
+                    <div className="emote rounded-lg">
+                        <p className="text-[16px]">
+                            {toneEmoji(tone)}
+                        </p>
+                    </div>
                 </div>
             </div>
             <button onClick={handleClick} className = {cn("body12 underline", {"visible" : lastByUser, "hidden": ! lastByUser})}>{state.action}</button>

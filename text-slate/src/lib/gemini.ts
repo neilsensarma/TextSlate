@@ -1,16 +1,25 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const apiKey = process.env.GEMINI_API_KEY;
+const genAI = new GoogleGenerativeAI(process.env.NEXT_PUBLIC_GEMINI_API_KEY!);
+// lib/gemini.ts
+export const streamGeminiTranslation = async (
+  prompt: string,
+  onChunk: (text: string) => void
+) => {
+  const model = genAI.getGenerativeModel({
+    model: "gemini-2.5-flash",
+    generationConfig: {
+      temperature: 0.3,
+      maxOutputTokens: 128,
+    },
+  });
 
-if (!apiKey) {
-  throw new Error("GEMINI_API_KEY not found in environment variables");
-}
+  const result = await model.generateContentStream([prompt]);
 
-const genAI = new GoogleGenerativeAI(apiKey);
-
-export const runGeminiPrompt = async (prompt: string) => {
-  const model = genAI.getGenerativeModel({ model: "gemini-pro" });
-  const result = await model.generateContent(prompt);
-  const response = result.response;
-  return response.text();
+  for await (const chunk of result.stream) {
+    const chunkText = chunk.text();
+    if (chunkText) {
+      onChunk(chunkText); // Let the UI buffer + animate
+    }
+  }
 };

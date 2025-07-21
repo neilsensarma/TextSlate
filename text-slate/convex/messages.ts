@@ -34,9 +34,9 @@ export const getLastMessageById = query({
         .withIndex("by_user", (q) => q.eq("user", args.user)) // ✅ use args.user
         .collect();
 
-        if (finalMessages.length === 0) return "start a conversation!";
+        if (finalMessages.length === 0) return null;
 
-        return finalMessages[finalMessages.length - 1].content;    
+        return finalMessages[finalMessages.length - 1];    
     },
 });
 
@@ -47,6 +47,7 @@ export const sendMessage = mutation({
         sentByCurrentUser: v.boolean(),
         translation: v.string(),
         createdAt: v.number(),
+        tone: v.string()
     },
 
     handler: async (ctx, args) => {
@@ -56,6 +57,7 @@ export const sendMessage = mutation({
             createdAt: args.createdAt,
             sentByCurrentUser: args.sentByCurrentUser,
             translation: args.translation,
+            tone: args.tone
         });
     }
 })

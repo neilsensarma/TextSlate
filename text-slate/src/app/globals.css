@@ -1,5 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Raleway:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
+
 
 @custom-variant dark (&:is(.dark *));
 
@@ -53,7 +55,7 @@
   --popover-foreground: oklch(0.145 0 0);
   --primary: #EEDDFF;
   --primary-foreground: #2a2222;
-  --secondary: oklch(79.523% 0.00009 271.152);
+  --secondary: #EDEDED;
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
@@ -118,6 +120,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: 'Raleway', sans-serif;
   }
 
 }
@@ -125,12 +128,34 @@
 .body12 {
   font-size: 12px;
   line-height: 16px;
-  color: #3C3C3C
+  font-family: 'Raleway', sans-serif;
 }
 
 .body14 {
   font-size: 14px;
   line-height: 20px;
-  color: #2a2222
+  font-family: 'Raleway', sans-serif;
 }
 
+.label12 {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  font-family: 'inter', sans-serif;
+}
+
+.label14 {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 20px;
+  font-family: 'inter', sans-serif;
+}
+/* p {
+  font-size: 12px;
+  line-height: 16px;
+  color: #3C3C3C
+} */
+
+div {
+  font-family: 'Raleway', sans-serif;
+}
